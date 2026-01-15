@@ -15,6 +15,7 @@ namespace Reminder
         private int wrk_seconds;//工作时间(秒)
         private int wrk_m;
         private int rst_seconds;//休息时间(秒)
+        private int stand_minutes;//站立办公时间(分)
         private bool input_flag;//是否选中锁定键盘
         private bool left_flag;//鼠标左键是否点击
         private Point mouseoff;
@@ -23,17 +24,18 @@ namespace Reminder
             InitializeComponent();
         }
         //定义一个构造函数，接受前一个窗体传来的参数
-        public WorkFrm(int wrk_minutes, int rst_seconds,bool input_flag)
+        public WorkFrm(int wrk_minutes, int rst_seconds, int stand_minutes, bool input_flag)
         {
             InitializeComponent();
             this.wrk_minutes = wrk_minutes;
             this.rst_seconds = rst_seconds;
+            this.stand_minutes = stand_minutes;
             //this.input_flag = input_flag;
             this.wrk_m = wrk_minutes;
             this.input_flag = input_flag;
 
-            int x = System.Windows.Forms.Screen.PrimaryScreen.WorkingArea.Size.Width - 160;
-            int y = System.Windows.Forms.Screen.PrimaryScreen.WorkingArea.Size.Height - 90;
+            int x = System.Windows.Forms.Screen.PrimaryScreen.WorkingArea.Size.Width - 148;
+            int y = System.Windows.Forms.Screen.PrimaryScreen.WorkingArea.Size.Height - 56;
             Point p = new Point(x, y);
             this.PointToScreen(p);
             this.Location = p;
@@ -73,9 +75,6 @@ namespace Reminder
             {
                 lblMin.Text = "0"+wrk_minutes.ToString();
             }
-
-            this.Opacity = 0.8;
-            
         }
 
         private void Timer1_Tick(object sender, EventArgs e)
@@ -127,7 +126,7 @@ namespace Reminder
                 {
 
                     this.Close();
-                    RestFrm restFrm = new RestFrm(rst_seconds, wrk_m, input_flag);
+                    RestFrm restFrm = new RestFrm(rst_seconds, wrk_m, stand_minutes, input_flag);
                     restFrm.ShowDialog();                   
                 }
             }

@@ -28,123 +28,123 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.components = new System.ComponentModel.Container();
+            components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(WorkFrm));
-            this.timerWrk = new System.Windows.Forms.Timer(this.components);
-            this.lblSecond = new System.Windows.Forms.Label();
-            this.lblMin = new System.Windows.Forms.Label();
-            this.label2 = new System.Windows.Forms.Label();
-            this.label3 = new System.Windows.Forms.Label();
-            this.lblWarn = new System.Windows.Forms.Label();
-            this.SuspendLayout();
+            timerWrk = new System.Windows.Forms.Timer(components);
+            lblSecond = new Label();
+            lblMin = new Label();
+            label2 = new Label();
+            label3 = new Label();
+            lblWarn = new Label();
+            SuspendLayout();
             // 
             // timerWrk
             // 
-            this.timerWrk.Enabled = true;
-            this.timerWrk.Interval = 1000;
-            this.timerWrk.Tick += new System.EventHandler(this.Timer1_Tick);
+            timerWrk.Enabled = true;
+            timerWrk.Interval = 1000;
+            timerWrk.Tick += Timer1_Tick;
             // 
             // lblSecond
             // 
-            this.lblSecond.AutoSize = true;
-            this.lblSecond.BackColor = System.Drawing.Color.Transparent;
-            this.lblSecond.Cursor = System.Windows.Forms.Cursors.SizeAll;
-            this.lblSecond.Font = new System.Drawing.Font("Consolas", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblSecond.ForeColor = System.Drawing.Color.White;
-            this.lblSecond.Location = new System.Drawing.Point(94, 33);
-            this.lblSecond.Name = "lblSecond";
-            this.lblSecond.Size = new System.Drawing.Size(27, 19);
-            this.lblSecond.TabIndex = 4;
-            this.lblSecond.Text = "  ";
-            this.lblSecond.Click += new System.EventHandler(this.LblSecond_Click);
-            this.lblSecond.MouseDown += new System.Windows.Forms.MouseEventHandler(this.WorkFrm_MouseDown);
-            this.lblSecond.MouseMove += new System.Windows.Forms.MouseEventHandler(this.WorkFrm_MouseMove);
-            this.lblSecond.MouseUp += new System.Windows.Forms.MouseEventHandler(this.WorkFrm_MouseUp);
+            lblSecond.AutoSize = true;
+            lblSecond.BackColor = Color.Transparent;
+            lblSecond.Cursor = Cursors.SizeAll;
+            lblSecond.Font = new Font("Consolas", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblSecond.ForeColor = Color.White;
+            lblSecond.Location = new Point(94, 33);
+            lblSecond.Name = "lblSecond";
+            lblSecond.Size = new Size(27, 19);
+            lblSecond.TabIndex = 4;
+            lblSecond.Text = "  ";
+            lblSecond.Click += LblSecond_Click;
+            lblSecond.MouseDown += WorkFrm_MouseDown;
+            lblSecond.MouseMove += WorkFrm_MouseMove;
+            lblSecond.MouseUp += WorkFrm_MouseUp;
             // 
             // lblMin
             // 
-            this.lblMin.AutoSize = true;
-            this.lblMin.BackColor = System.Drawing.Color.Transparent;
-            this.lblMin.Font = new System.Drawing.Font("Consolas", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblMin.ForeColor = System.Drawing.Color.White;
-            this.lblMin.Location = new System.Drawing.Point(55, 33);
-            this.lblMin.Name = "lblMin";
-            this.lblMin.Size = new System.Drawing.Size(27, 19);
-            this.lblMin.TabIndex = 5;
-            this.lblMin.Text = "  ";
-            this.lblMin.MouseDown += new System.Windows.Forms.MouseEventHandler(this.WorkFrm_MouseDown);
-            this.lblMin.MouseMove += new System.Windows.Forms.MouseEventHandler(this.WorkFrm_MouseMove);
-            this.lblMin.MouseUp += new System.Windows.Forms.MouseEventHandler(this.WorkFrm_MouseUp);
+            lblMin.AutoSize = true;
+            lblMin.BackColor = Color.Transparent;
+            lblMin.Font = new Font("Consolas", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblMin.ForeColor = Color.White;
+            lblMin.Location = new Point(55, 33);
+            lblMin.Name = "lblMin";
+            lblMin.Size = new Size(27, 19);
+            lblMin.TabIndex = 5;
+            lblMin.Text = "  ";
+            lblMin.MouseDown += WorkFrm_MouseDown;
+            lblMin.MouseMove += WorkFrm_MouseMove;
+            lblMin.MouseUp += WorkFrm_MouseUp;
             // 
             // label2
             // 
-            this.label2.AutoSize = true;
-            this.label2.Cursor = System.Windows.Forms.Cursors.SizeAll;
-            this.label2.Font = new System.Drawing.Font("宋体", 10.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.label2.ForeColor = System.Drawing.Color.White;
-            this.label2.Location = new System.Drawing.Point(80, 35);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(15, 14);
-            this.label2.TabIndex = 6;
-            this.label2.Text = ":";
-            this.label2.MouseDown += new System.Windows.Forms.MouseEventHandler(this.WorkFrm_MouseDown);
-            this.label2.MouseMove += new System.Windows.Forms.MouseEventHandler(this.WorkFrm_MouseMove);
-            this.label2.MouseUp += new System.Windows.Forms.MouseEventHandler(this.WorkFrm_MouseUp);
+            label2.AutoSize = true;
+            label2.Cursor = Cursors.SizeAll;
+            label2.Font = new Font("宋体", 10.5F, FontStyle.Bold, GraphicsUnit.Point, 134);
+            label2.ForeColor = Color.White;
+            label2.Location = new Point(80, 35);
+            label2.Name = "label2";
+            label2.Size = new Size(15, 14);
+            label2.TabIndex = 6;
+            label2.Text = ":";
+            label2.MouseDown += WorkFrm_MouseDown;
+            label2.MouseMove += WorkFrm_MouseMove;
+            label2.MouseUp += WorkFrm_MouseUp;
             // 
             // label3
             // 
-            this.label3.Cursor = System.Windows.Forms.Cursors.SizeAll;
-            this.label3.Image = ((System.Drawing.Image)(resources.GetObject("label3.Image")));
-            this.label3.Location = new System.Drawing.Point(4, 9);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(33, 37);
-            this.label3.TabIndex = 8;
-            this.label3.MouseDown += new System.Windows.Forms.MouseEventHandler(this.WorkFrm_MouseDown);
-            this.label3.MouseMove += new System.Windows.Forms.MouseEventHandler(this.WorkFrm_MouseMove);
-            this.label3.MouseUp += new System.Windows.Forms.MouseEventHandler(this.WorkFrm_MouseUp);
+            label3.Cursor = Cursors.SizeAll;
+            label3.Image = (Image)resources.GetObject("label3.Image");
+            label3.Location = new Point(4, 9);
+            label3.Name = "label3";
+            label3.Size = new Size(33, 37);
+            label3.TabIndex = 8;
+            label3.MouseDown += WorkFrm_MouseDown;
+            label3.MouseMove += WorkFrm_MouseMove;
+            label3.MouseUp += WorkFrm_MouseUp;
             // 
             // lblWarn
             // 
-            this.lblWarn.AutoSize = true;
-            this.lblWarn.Cursor = System.Windows.Forms.Cursors.SizeAll;
-            this.lblWarn.Font = new System.Drawing.Font("楷体", 15F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.lblWarn.ForeColor = System.Drawing.Color.White;
-            this.lblWarn.Location = new System.Drawing.Point(33, 8);
-            this.lblWarn.Name = "lblWarn";
-            this.lblWarn.Size = new System.Drawing.Size(93, 20);
-            this.lblWarn.TabIndex = 7;
-            this.lblWarn.Text = "注意坐姿";
-            this.lblWarn.Click += new System.EventHandler(this.Label1_Click);
-            this.lblWarn.MouseDown += new System.Windows.Forms.MouseEventHandler(this.WorkFrm_MouseDown);
-            this.lblWarn.MouseMove += new System.Windows.Forms.MouseEventHandler(this.WorkFrm_MouseMove);
-            this.lblWarn.MouseUp += new System.Windows.Forms.MouseEventHandler(this.WorkFrm_MouseUp);
+            lblWarn.AutoSize = true;
+            lblWarn.Cursor = Cursors.SizeAll;
+            lblWarn.Font = new Font("楷体", 15F, FontStyle.Bold, GraphicsUnit.Point, 134);
+            lblWarn.ForeColor = Color.White;
+            lblWarn.Location = new Point(33, 8);
+            lblWarn.Name = "lblWarn";
+            lblWarn.Size = new Size(93, 20);
+            lblWarn.TabIndex = 7;
+            lblWarn.Text = "注意坐姿";
+            lblWarn.Click += Label1_Click;
+            lblWarn.MouseDown += WorkFrm_MouseDown;
+            lblWarn.MouseMove += WorkFrm_MouseMove;
+            lblWarn.MouseUp += WorkFrm_MouseUp;
             // 
             // WorkFrm
             // 
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
-            this.BackColor = System.Drawing.Color.Green;
-            this.ClientSize = new System.Drawing.Size(148, 55);
-            this.Controls.Add(this.label3);
-            this.Controls.Add(this.lblWarn);
-            this.Controls.Add(this.label2);
-            this.Controls.Add(this.lblMin);
-            this.Controls.Add(this.lblSecond);
-            this.Cursor = System.Windows.Forms.Cursors.SizeAll;
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
-            this.MaximizeBox = false;
-            this.Name = "WorkFrm";
-            this.Opacity = 0.85D;
-            this.ShowInTaskbar = false;
-            this.StartPosition = System.Windows.Forms.FormStartPosition.Manual;
-            this.Text = "wrkFrm";
-            this.TopMost = true;
-            this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.MainFrm_FormClosing);
-            this.Load += new System.EventHandler(this.Form1_Load);
-            this.MouseDown += new System.Windows.Forms.MouseEventHandler(this.WorkFrm_MouseDown);
-            this.MouseMove += new System.Windows.Forms.MouseEventHandler(this.WorkFrm_MouseMove);
-            this.MouseUp += new System.Windows.Forms.MouseEventHandler(this.WorkFrm_MouseUp);
-            this.ResumeLayout(false);
-            this.PerformLayout();
+            AutoScaleMode = AutoScaleMode.None;
+            BackColor = Color.ForestGreen;
+            ClientSize = new Size(148, 55);
+            Controls.Add(label3);
+            Controls.Add(lblWarn);
+            Controls.Add(label2);
+            Controls.Add(lblMin);
+            Controls.Add(lblSecond);
+            Cursor = Cursors.SizeAll;
+            FormBorderStyle = FormBorderStyle.None;
+            MaximizeBox = false;
+            Name = "WorkFrm";
+            Opacity = 0.85D;
+            ShowInTaskbar = false;
+            StartPosition = FormStartPosition.Manual;
+            Text = "wrkFrm";
+            TopMost = true;
+            FormClosing += MainFrm_FormClosing;
+            Load += Form1_Load;
+            MouseDown += WorkFrm_MouseDown;
+            MouseMove += WorkFrm_MouseMove;
+            MouseUp += WorkFrm_MouseUp;
+            ResumeLayout(false);
+            PerformLayout();
 
         }
 
