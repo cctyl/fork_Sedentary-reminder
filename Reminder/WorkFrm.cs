@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -15,7 +15,6 @@ namespace Reminder
         private int wrk_seconds;//工作时间(秒)
         private int wrk_m;
         private int rst_seconds;//休息时间(秒)
-        private int stand_minutes;//站立办公时间(分)
         private bool input_flag;//是否选中锁定键盘
         private bool strong_reminder_flag;//是否启用强提醒
         private bool left_flag;//鼠标左键是否点击
@@ -38,12 +37,11 @@ namespace Reminder
             InitializeComponent();
         }
         //定义一个构造函数，接受前一个窗体传来的参数
-        public WorkFrm(int wrk_minutes, int rst_seconds, int stand_minutes, bool input_flag, bool strong_reminder_flag)
+        public WorkFrm(int wrk_minutes, int rst_seconds, bool input_flag, bool strong_reminder_flag)
         {
             InitializeComponent();
             this.wrk_minutes = wrk_minutes;
             this.rst_seconds = rst_seconds;
-            this.stand_minutes = stand_minutes;
             this.wrk_m = wrk_minutes;
             this.input_flag = input_flag;
             this.strong_reminder_flag = strong_reminder_flag;
@@ -97,12 +95,13 @@ namespace Reminder
                 lblSecond.Text = "0" + wrk_seconds.ToString();
             }
 
-            if (wrk_minutes>=10) {
+            if (wrk_minutes >= 10)
+            {
                 lblMin.Text = wrk_minutes.ToString();
             }
             else
             {
-                lblMin.Text = "0"+wrk_minutes.ToString();
+                lblMin.Text = "0" + wrk_minutes.ToString();
             }
         }
 
@@ -114,7 +113,7 @@ namespace Reminder
         /// <summary>
         /// 递归的方式倒计时
         /// </summary>
-        public  void timing()
+        public void timing()
         {
             Warn();
 
@@ -127,7 +126,7 @@ namespace Reminder
                 }
                 else
                 {
-                    lblSecond.Text = "0"+wrk_seconds.ToString();
+                    lblSecond.Text = "0" + wrk_seconds.ToString();
                 }
 
             }
@@ -141,7 +140,7 @@ namespace Reminder
                 }
                 else
                 {
-                    lblMin.Text = "0"+wrk_minutes.ToString();
+                    lblMin.Text = "0" + wrk_minutes.ToString();
                 }
 
                 if (wrk_minutes > -1) //若分钟不为0，秒回到60，继续递归
@@ -154,7 +153,7 @@ namespace Reminder
                 else
                 {
                     this.Close();
-                    RestFrm restFrm = new RestFrm(rst_seconds, wrk_m, stand_minutes, input_flag, strong_reminder_flag);
+                    RestFrm restFrm = new RestFrm(rst_seconds, wrk_m, input_flag, strong_reminder_flag);
                     restFrm.ShowDialog();
                 }
             }
@@ -167,7 +166,8 @@ namespace Reminder
         {
             if (wrk_minutes == 0 && wrk_seconds <= 16)
             {
-                if (wrk_seconds == 16) {
+                if (wrk_seconds == 16)
+                {
                     this.BackColor = Color.Red;
                     lblWarn.ForeColor = Color.Yellow;
                     lblWarn.Text = "该休息了！";
@@ -216,7 +216,7 @@ namespace Reminder
         }
 
         /// <summary>
-        /// 让程序不显示在alt+Tab视图窗体中
+        /// 让程序不显示在alt+Tab视图窗体中，并且不获取焦点
         /// </summary>
         protected override CreateParams CreateParams
         {
@@ -224,11 +224,19 @@ namespace Reminder
             {
                 const int WS_EX_APPWINDOW = 0x40000;
                 const int WS_EX_TOOLWINDOW = 0x80;
+                const int WS_EX_NOACTIVATE = 0x08000000;
                 CreateParams cp = base.CreateParams;
                 cp.ExStyle &= (~WS_EX_APPWINDOW);    // 不显示在TaskBar
                 cp.ExStyle |= WS_EX_TOOLWINDOW;      // 不显示在Alt+Tab
+                cp.ExStyle |= WS_EX_NOACTIVATE;      // 不激活窗口，不获取焦点
                 return cp;
             }
+        }
+
+        // 重写 ShowWithoutActivation，确保显示时不获取焦点
+        protected override bool ShowWithoutActivation
+        {
+            get { return true; }
         }
 
 
@@ -256,6 +264,7 @@ namespace Reminder
             {
                 mouseoff = new Point(e.X, e.Y);
                 left_flag = true;
+
             }
         }
         private void mouseMove()

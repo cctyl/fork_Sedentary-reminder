@@ -1,0 +1,7 @@
+{
+  "tool_name": "Bash",
+  "tool_input_preview": "{\"command\":\"cd \\\"D:\\\\project\\\\Sedentary-reminder\\\" && git remote add origin https://github.com/cctyl/fork_Sedentary-reminder.git && git remote -v\",\"description\":\"添加远程仓库地址\"}",
+  "error": "Exit code 3\nerror: remote origin already exists.",
+  "timestamp": "2026-04-23T10:19:17.984Z",
+  "retry_count": 1
+}

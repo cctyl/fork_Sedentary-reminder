@@ -1,0 +1,186 @@
+{
+  "version": "1.0.0",
+  "lastScanned": 1776936801988,
+  "projectRoot": "D:\\project\\Sedentary-reminder",
+  "techStack": {
+    "languages": [],
+    "frameworks": [],
+    "packageManager": null,
+    "runtime": null
+  },
+  "build": {
+    "buildCommand": null,
+    "testCommand": null,
+    "lintCommand": null,
+    "devCommand": null,
+    "scripts": {}
+  },
+  "conventions": {
+    "namingStyle": null,
+    "importStyle": null,
+    "testPattern": null,
+    "fileOrganization": null
+  },
+  "structure": {
+    "isMonorepo": false,
+    "workspaces": [],
+    "mainDirectories": [],
+    "gitBranches": {
+      "defaultBranch": "master",
+      "branchingStrategy": null
+    }
+  },
+  "customNotes": [],
+  "directoryMap": {
+    "Reminder": {
+      "path": "Reminder",
+      "purpose": null,
+      "fileCount": 22,
+      "lastAccessed": 1776936801959,
+      "keyFiles": [
+        "AboutBox.cs",
+        "AboutBox.Designer.cs",
+        "AboutBox.resx",
+        "Alarm_clock_96px_1176926_easyicon.net.ico",
+        "appointment_reminder_stock_64px_43056_easyicon.net.ico"
+      ]
+    },
+    "ScreenShot": {
+      "path": "ScreenShot",
+      "purpose": null,
+      "fileCount": 5,
+      "lastAccessed": 1776936801959,
+      "keyFiles": [
+        "1.png",
+        "2.1.png",
+        "3.png",
+        "4.png",
+        "5.png"
+      ]
+    },
+    "Reminder\\bin": {
+      "path": "Reminder\\bin",
+      "purpose": "Executable scripts",
+      "fileCount": 0,
+      "lastAccessed": 1776936801960,
+      "keyFiles": []
+    }
+  },
+  "hotPaths": [
+    {
+      "path": "Reminder\\RestFrm.cs",
+      "accessCount": 11,
+      "lastAccessed": 1776938851155,
+      "type": "file"
+    },
+    {
+      "path": "Reminder\\WorkFrm.cs",
+      "accessCount": 6,
+      "lastAccessed": 1776938816758,
+      "type": "file"
+    },
+    {
+      "path": "Reminder\\MainFrm.cs",
+      "accessCount": 6,
+      "lastAccessed": 1776939363846,
+      "type": "file"
+    },
+    {
+      "path": "Reminder\\MainFrm.Designer.cs",
+      "accessCount": 5,
+      "lastAccessed": 1776939199665,
+      "type": "file"
+    },
+    {
+      "path": "Reminder\\StandFrm.cs",
+      "accessCount": 4,
+      "lastAccessed": 1776937608183,
+      "type": "file"
+    },
+    {
+      "path": "Reminder\\Properties\\Settings.Designer.cs",
+      "accessCount": 3,
+      "lastAccessed": 1776938908397,
+      "type": "file"
+    },
+    {
+      "path": "C:\\Users\\tyl\\AppData\\Local\\Temp\\claude\\D--project-Sedentary-reminder\\fed81ee6-2609-44cc-9d54-c60ee731faa2\\tasks\\b5o442k5c.output",
+      "accessCount": 2,
+      "lastAccessed": 1776936868189,
+      "type": "file"
+    },
+    {
+      "path": "Reminder\\Properties\\Settings.settings",
+      "accessCount": 2,
+      "lastAccessed": 1776938890031,
+      "type": "file"
+    },
+    {
+      "path": "Reminder\\Sedentary Reminder.csproj",
+      "accessCount": 2,
+      "lastAccessed": 1776938938553,
+      "type": "file"
+    },
+    {
+      "path": "README.md",
+      "accessCount": 1,
+      "lastAccessed": 1776936827136,
+      "type": "file"
+    },
+    {
+      "path": "Reminder.sln",
+      "accessCount": 1,
+      "lastAccessed": 1776936827195,
+      "type": "file"
+    },
+    {
+      "path": "Reminder\\KeyboardBlocker.cs",
+      "accessCount": 1,
+      "lastAccessed": 1776936934948,
+      "type": "file"
+    },
+    {
+      "path": "Reminder\\AboutBox.cs",
+      "accessCount": 1,
+      "lastAccessed": 1776936935062,
+      "type": "file"
+    },
+    {
+      "path": "Reminder\\Program.cs",
+      "accessCount": 1,
+      "lastAccessed": 1776936935069,
+      "type": "file"
+    },
+    {
+      "path": "Reminder\\Properties\\AssemblyInfo.cs",
+      "accessCount": 1,
+      "lastAccessed": 1776936953489,
+      "type": "file"
+    },
+    {
+      "path": "Reminder\\Properties\\Resources.Designer.cs",
+      "accessCount": 1,
+      "lastAccessed": 1776936953590,
+      "type": "file"
+    },
+    {
+      "path": "Reminder\\StandFrm.Designer.cs",
+      "accessCount": 1,
+      "lastAccessed": 1776937534407,
+      "type": "file"
+    },
+    {
+      "path": "Reminder\\RestFrm.Designer.cs",
+      "accessCount": 1,
+      "lastAccessed": 1776937534612,
+      "type": "file"
+    },
+    {
+      "path": "Reminder\\WorkFrm.Designer.cs",
+      "accessCount": 1,
+      "lastAccessed": 1776937534640,
+      "type": "file"
+    }
+  ],
+  "userDirectives": []
+}
