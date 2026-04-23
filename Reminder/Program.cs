@@ -34,7 +34,7 @@ namespace Reminder
                 Application.EnableVisualStyles();
                 Application.SetCompatibleTextRenderingDefault(false);
 
-                // 检查是否通过开机自启动启动（检查命令行参数或是否为自启动）
+                // 检查是否通过开机自启动启动
                 bool isAutoStart = args.Contains("--autostart") || IsSystemStartup();
 
                 if (isAutoStart)
