@@ -162,5 +162,26 @@ namespace Reminder
         {
             SetAutoStart(ckBoxAutoStart.Checked);
         }
+
+        // 开机自启动时直接开始，不显示主界面
+        public void StartDirectly()
+        {
+            // 加载设置
+            numWrkTime.Value = Math.Max(Properties.Settings.Default.WorkTime, (int)numWrkTime.Minimum);
+            numRstTime.Value = Math.Max(Properties.Settings.Default.RestTime, (int)numRstTime.Minimum);
+            ckBoxInput.Checked = Properties.Settings.Default.BlockInput;
+            ckBoxStrongReminder.Checked = Properties.Settings.Default.StrongReminder;
+
+            // 直接开始倒计时
+            bool input_flag = ckBoxInput.Checked;
+            bool strong_reminder_flag = ckBoxStrongReminder.Checked;
+
+            int wrkTime = (int)numWrkTime.Value;
+            int rstTime = (int)numRstTime.Value * 60; // 转换为秒
+
+            wrkFrm = new WorkFrm(wrkTime, rstTime, input_flag, strong_reminder_flag);
+            wrkFrm.Show();
+            this.Visible = false;
+        }
     }
 }

@@ -1,7 +1,7 @@
 {
   "tool_name": "Bash",
-  "tool_input_preview": "{\"command\":\"cd \\\"D:\\\\project\\\\Sedentary-reminder\\\" && git remote add origin https://github.com/cctyl/fork_Sedentary-reminder.git && git remote -v\",\"description\":\"添加远程仓库地址\"}",
-  "error": "Exit code 3\nerror: remote origin already exists.",
-  "timestamp": "2026-04-23T10:19:17.984Z",
-  "retry_count": 1
+  "tool_input_preview": "{\"command\":\"cd \\\"D:\\\\project\\\\Sedentary-reminder\\\" && taskkill /F /IM \\\"Reminder.exe\\\" 2>/dev/null; sleep 1; cp \\\"Reminder/bin/Release/net8.0-windows/win-x64/publish/Reminder.exe\\\" \\\"./Reminder_releas...",
+  "error": "Exit code 1\ncp: cannot create regular file './Reminder_release.exe': Device or resource busy",
+  "timestamp": "2026-04-23T10:26:21.132Z",
+  "retry_count": 2
 }
