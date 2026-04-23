@@ -2,6 +2,8 @@
 Reminder/bin/
 # 忽略Reminder目录下的obj目录及其所有内容
 Reminder/obj/
+# 忽略release文件
+Reminder_release.exe
 .vs/
 .vscode/
 .roo/
