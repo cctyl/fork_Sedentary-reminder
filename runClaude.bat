@@ -1,1 +1,0 @@
-wt -d . -- cmd /c "claude --dangerously-skip-permissions"
