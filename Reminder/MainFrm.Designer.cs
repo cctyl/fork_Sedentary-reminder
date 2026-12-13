@@ -42,6 +42,7 @@ namespace Reminder
             notifyIcon1 = new NotifyIcon(components);
             contextMenuStrip1 = new ContextMenuStrip(components);
             主窗体ToolStripMenuItem = new ToolStripMenuItem();
+            重置计时ToolStripMenuItem = new ToolStripMenuItem();
             关于ToolStripMenuItem = new ToolStripMenuItem();
             exit_ToolStripMenuItem = new ToolStripMenuItem();
             label4 = new Label();
@@ -153,9 +154,9 @@ namespace Reminder
             // contextMenuStrip1
             //
             contextMenuStrip1.BackgroundImageLayout = ImageLayout.Center;
-            contextMenuStrip1.Items.AddRange(new ToolStripItem[] { 主窗体ToolStripMenuItem, 关于ToolStripMenuItem, exit_ToolStripMenuItem });
+            contextMenuStrip1.Items.AddRange(new ToolStripItem[] { 主窗体ToolStripMenuItem, 重置计时ToolStripMenuItem, 关于ToolStripMenuItem, exit_ToolStripMenuItem });
             contextMenuStrip1.Name = "contextMenuStrip1";
-            contextMenuStrip1.Size = new Size(113, 70);
+            contextMenuStrip1.Size = new Size(113, 92);
             //
             // 主窗体ToolStripMenuItem
             //
@@ -163,6 +164,13 @@ namespace Reminder
             主窗体ToolStripMenuItem.Size = new Size(112, 22);
             主窗体ToolStripMenuItem.Text = "首选项";
             主窗体ToolStripMenuItem.Click += 主窗体ToolStripMenuItem_Click;
+            //
+            // 重置计时ToolStripMenuItem
+            //
+            重置计时ToolStripMenuItem.Name = "重置计时ToolStripMenuItem";
+            重置计时ToolStripMenuItem.Size = new Size(112, 22);
+            重置计时ToolStripMenuItem.Text = "重置计时";
+            重置计时ToolStripMenuItem.Click += 重置计时ToolStripMenuItem_Click;
             //
             // 关于ToolStripMenuItem
             //
@@ -275,6 +283,7 @@ namespace Reminder
         protected System.Windows.Forms.NotifyIcon notifyIcon1;
         private System.Windows.Forms.ContextMenuStrip contextMenuStrip1;
         private System.Windows.Forms.ToolStripMenuItem 主窗体ToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem 重置计时ToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem exit_ToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem 关于ToolStripMenuItem;
         private System.Windows.Forms.Label label4;

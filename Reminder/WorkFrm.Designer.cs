@@ -31,11 +31,13 @@
             components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(WorkFrm));
             timerWrk = new System.Windows.Forms.Timer(components);
+            toolTip1 = new ToolTip(components);
             lblSecond = new Label();
             lblMin = new Label();
             label2 = new Label();
             label3 = new Label();
             lblWarn = new Label();
+            btnReset = new Button();
             SuspendLayout();
             // 
             // timerWrk
@@ -119,11 +121,32 @@
             lblWarn.MouseMove += WorkFrm_MouseMove;
             lblWarn.MouseUp += WorkFrm_MouseUp;
             // 
+            // btnReset
+            // 
+            btnReset.BackColor = Color.FromArgb(16, 82, 16);
+            btnReset.Cursor = Cursors.Hand;
+            btnReset.FlatAppearance.BorderColor = Color.FromArgb(214, 240, 214);
+            btnReset.FlatAppearance.MouseOverBackColor = Color.FromArgb(40, 130, 40);
+            btnReset.FlatAppearance.MouseDownBackColor = Color.FromArgb(10, 70, 10);
+            btnReset.FlatStyle = FlatStyle.Flat;
+            btnReset.Font = new Font("宋体", 9F, FontStyle.Bold, GraphicsUnit.Point, 134);
+            btnReset.ForeColor = Color.White;
+            btnReset.Location = new Point(138, 16);
+            btnReset.Name = "btnReset";
+            btnReset.Size = new Size(46, 23);
+            btnReset.TabIndex = 9;
+            btnReset.TabStop = false;
+            btnReset.Text = "重置";
+            btnReset.UseVisualStyleBackColor = false;
+            btnReset.MouseDown += BtnReset_MouseDown;
+            toolTip1.SetToolTip(btnReset, "双击重置计时");
+            // 
             // WorkFrm
             // 
             AutoScaleMode = AutoScaleMode.None;
             BackColor = Color.ForestGreen;
-            ClientSize = new Size(148, 55);
+            ClientSize = new Size(190, 55);
+            Controls.Add(btnReset);
             Controls.Add(label3);
             Controls.Add(lblWarn);
             Controls.Add(label2);
@@ -150,11 +173,13 @@
 
         #endregion
         private System.Windows.Forms.Timer timerWrk;
+        private System.Windows.Forms.ToolTip toolTip1;
         private System.Windows.Forms.Label lblSecond;
         private System.Windows.Forms.Label lblMin;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Label lblWarn;
+        private System.Windows.Forms.Button btnReset;
     }
 }
 

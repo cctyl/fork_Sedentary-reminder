@@ -12,7 +12,7 @@ namespace Reminder
 {
     public partial class MainFrm : Form
     {
-        WorkFrm? wrkFrm;
+        private readonly TimerController controller = new TimerController();
         private Button btn_stop;
         public MainFrm()
         {
@@ -29,6 +29,9 @@ namespace Reminder
             btn_stop.Visible = false;
             btn_stop.Click += Btn_stop_Click;
             this.Controls.Add(btn_stop);
+
+            // 任何阶段（工作/休息/重置/停止）的状态变化都反映到按钮上
+            controller.StateChanged += (s, e) => UpdateButtonVisibility();
         }
 
         private static bool IsAutoStartEnabled()
@@ -70,61 +73,50 @@ namespace Reminder
 
         private void Btn_start_Click(object sender, EventArgs e)
         {
-            // Save current settings
             Properties.Settings.Default.WorkTime = (int)this.numWrkTime.Value;
             Properties.Settings.Default.RestTime = (int)this.numRstTime.Value;
             Properties.Settings.Default.BlockInput = this.ckBoxInput.Checked;
             Properties.Settings.Default.StrongReminder = this.ckBoxStrongReminder.Checked;
-            Properties.Settings.Default.Save();
+            try
+            {
+                Properties.Settings.Default.Save();
+            }
+            catch (System.Configuration.ConfigurationErrorsException) { }
 
-            bool input_flag = this.ckBoxInput.Checked;
-            bool strong_reminder_flag = this.ckBoxStrongReminder.Checked;
+            StartTimer((int)this.numWrkTime.Value,
+                       (int)this.numRstTime.Value * 60,
+                       this.ckBoxInput.Checked,
+                       this.ckBoxStrongReminder.Checked);
 
-            int wrkTime = (int)this.numWrkTime.Value;
-            int rstTime = (int)this.numRstTime.Value * 60; // 转换为秒
-            wrkFrm = new WorkFrm(wrkTime, rstTime, input_flag, strong_reminder_flag);
-            wrkFrm.Show();
-            //MainFrm.Visible = false;
             this.Visible = false;
-            btn_start.Visible = false;
-            btn_stop.Visible = true;
-
         }
 
         private void Btn_stop_Click(object sender, EventArgs e)
         {
-            foreach (Form form in Application.OpenForms.Cast<Form>().ToList())
-            {
-                if (form is WorkFrm || form is RestFrm)
-                {
-                    form.Close();
-                }
-            }
-            btn_stop.Visible = false;
-            btn_start.Visible = true;
+            controller.Stop();
+        }
+
+        /// <summary>开始一轮新的倒计时（会先结束正在运行的倒计时）。</summary>
+        private void StartTimer(int workMinutes, int restSeconds, bool blockInput, bool strongReminder)
+        {
+            controller.Start(workMinutes, restSeconds, blockInput, strongReminder);
+        }
+
+        /// <summary>用上次保存的设置开始倒计时。</summary>
+        private void StartFromSavedSettings()
+        {
+            int workMinutes = Math.Max(Properties.Settings.Default.WorkTime, (int)numWrkTime.Minimum);
+            int restSeconds = Math.Max(Properties.Settings.Default.RestTime, (int)numRstTime.Minimum) * 60;
+            StartTimer(workMinutes, restSeconds,
+                       Properties.Settings.Default.BlockInput,
+                       Properties.Settings.Default.StrongReminder);
         }
 
         private void UpdateButtonVisibility()
         {
-            bool hasTimerForm = false;
-            foreach (Form form in Application.OpenForms.Cast<Form>().ToList())
-            {
-                if (form is WorkFrm || form is RestFrm)
-                {
-                    hasTimerForm = true;
-                    break;
-                }
-            }
-            if (hasTimerForm)
-            {
-                btn_stop.Visible = true;
-                btn_start.Visible = false;
-            }
-            else
-            {
-                btn_stop.Visible = false;
-                btn_start.Visible = true;
-            }
+            bool running = controller.IsRunning;
+            btn_stop.Visible = running;
+            btn_start.Visible = !running;
         }
 
         private void 主窗体ToolStripMenuItem_Click(object sender, EventArgs e)
@@ -148,6 +140,7 @@ namespace Reminder
 
         private void 退出ToolStripMenuItem_Click(object sender, EventArgs e)
         {
+            controller.Stop();
             notifyIcon1.Visible = false;
             System.Environment.Exit(0);
         }
@@ -156,6 +149,16 @@ namespace Reminder
         {
             AboutBox aboutBox = new AboutBox();
             aboutBox.ShowDialog();
+        }
+
+        private void 重置计时ToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            // 正在计时：用同一组参数重新开始，旧的倒计时会被彻底销毁
+            // 尚未开始：按保存的设置开始
+            if (!controller.Reset())
+            {
+                StartFromSavedSettings();
+            }
         }
 
         private void CkBoxAutoStart_CheckedChanged(object sender, EventArgs e)
@@ -173,14 +176,10 @@ namespace Reminder
             ckBoxStrongReminder.Checked = Properties.Settings.Default.StrongReminder;
 
             // 直接开始倒计时
-            bool input_flag = ckBoxInput.Checked;
-            bool strong_reminder_flag = ckBoxStrongReminder.Checked;
-
-            int wrkTime = (int)numWrkTime.Value;
-            int rstTime = (int)numRstTime.Value * 60; // 转换为秒
-
-            wrkFrm = new WorkFrm(wrkTime, rstTime, input_flag, strong_reminder_flag);
-            wrkFrm.Show();
+            StartTimer((int)numWrkTime.Value,
+                       (int)numRstTime.Value * 60, // 转换为秒
+                       ckBoxInput.Checked,
+                       ckBoxStrongReminder.Checked);
             this.Visible = false;
         }
     }

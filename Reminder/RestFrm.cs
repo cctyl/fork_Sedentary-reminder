@@ -35,22 +35,23 @@ namespace Reminder
 
         private int rst_m;//总秒数
         private int wrk_m;
-        private int rst_m2;//备份总秒数
         private bool input_flag;
-        private bool strong_reminder_flag;
+        private bool _closing = false;
+        private bool _finished = false;
+
+        /// <summary>休息倒计时结束（由 TimerController 接管下一轮工作）。</summary>
+        public event EventHandler? Finished;
 
         public RestFrm()
         {
             InitializeComponent();
         }
-        public RestFrm(int rst_seconds, int wrk_minutes, bool input_flag, bool strong_reminder_flag)
+        public RestFrm(int rst_seconds, int wrk_minutes, bool input_flag)
         {
             InitializeComponent();
             this.rst_m = rst_seconds;
             this.wrk_m = wrk_minutes;
-            this.rst_m2 = rst_seconds;
             this.input_flag = input_flag;
-            this.strong_reminder_flag = strong_reminder_flag;
         }
 
         private void RestFrm_Load(object sender, EventArgs e)
@@ -155,6 +156,11 @@ namespace Reminder
 
         private void timing()
         {
+            if (_finished || _closing)
+            {
+                return;
+            }
+
             rst_m--;
 
             // 计算并更新显示分钟和秒
@@ -181,18 +187,58 @@ namespace Reminder
 
             if (rst_m <= 0)
             {
-                timerRst.Enabled = false;
-
-                if (input_flag)
-                {
-                    KeyboardBlocker.on();//解锁键盘
-                }
-
-                // 休息结束后直接回到工作状态
-                WorkFrm workFrm = new WorkFrm(wrk_m, rst_m2, input_flag, strong_reminder_flag);
-                workFrm.Show();
-                this.Close();
+                FinishRest();
             }
+        }
+
+        /// <summary>休息结束：解锁输入并通知外部，绝不自己创建下一个窗口。</summary>
+        private void FinishRest()
+        {
+            if (_finished)
+            {
+                return;
+            }
+            _finished = true;
+            timerRst.Enabled = false;
+            timerRst.Stop();
+
+            if (input_flag)
+            {
+                KeyboardBlocker.on();
+            }
+
+            Post(() => Finished?.Invoke(this, EventArgs.Empty));
+        }
+
+        /// <summary>由 TimerController 调用：真正关闭窗口并停止计时。</summary>
+        public void Dismiss()
+        {
+            _closing = true;
+            _finished = true;
+            timerRst.Stop();
+            if (input_flag)
+            {
+                KeyboardBlocker.on();
+            }
+            if (IsDisposed)
+            {
+                return;
+            }
+            Close();
+        }
+
+        private void Post(Action action)
+        {
+            // 放到消息队列里执行，避免在窗口自身的计时器回调中销毁窗口
+            try
+            {
+                if (IsHandleCreated && !IsDisposed)
+                {
+                    BeginInvoke(action);
+                }
+            }
+            catch (ObjectDisposedException) { }
+            catch (InvalidOperationException) { }
         }
 
         private void RestFrm_FormClosed(object sender, FormClosedEventArgs e)
@@ -202,8 +248,21 @@ namespace Reminder
 
         private void RestFrm_FormClosing(object sender, FormClosingEventArgs e)
         {
-            //WorkFrm workFrm = new WorkFrm(wrk_m, rst_m2, input_flag);
-           // workFrm.Show();
+            if (_closing)
+            {
+                timerRst.Stop();
+                if (input_flag)
+                {
+                    KeyboardBlocker.on();
+                }
+                return;
+            }
+            e.Cancel = true;
+            this.Hide();
+            if (input_flag)
+            {
+                KeyboardBlocker.on();
+            }
         }
 
         private void lblText_Click(object sender, EventArgs e)

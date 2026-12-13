@@ -13,12 +13,13 @@ namespace Reminder
     {
         private int wrk_minutes;//工作时间(分)
         private int wrk_seconds;//工作时间(秒)
-        private int wrk_m;
-        private int rst_seconds;//休息时间(秒)
-        private bool input_flag;//是否选中锁定键盘
         private bool strong_reminder_flag;//是否启用强提醒
         private bool left_flag;//鼠标左键是否点击
         private bool allow_move = true;//是否允许移动窗体
+        private bool _closing = false;//窗体是否正在关闭
+        private bool _finished = false;//本轮倒计时是否已经结束
+        private DateTime _lastResetClick = DateTime.MinValue;//上一次点击“重置”的时间
+        private const int ResetDoubleClickMs = 600;//双击判定时间(毫秒)
         private Point mouseoff;
         private System.Windows.Forms.Timer blinkTimer;//闪烁计时器
         private System.Windows.Forms.Timer shakeTimer;//抖动计时器
@@ -32,18 +33,26 @@ namespace Reminder
             Color.Green, Color.Blue, Color.Indigo, Color.Violet,
             Color.Pink, Color.Cyan, Color.Magenta
         };
+
+        /// <summary>本轮工作倒计时结束（由 TimerController 接管休息阶段）。</summary>
+        public event EventHandler? Finished;
+
+        /// <summary>用户在倒计时窗口内双击“重置”按钮。</summary>
+        public event EventHandler? ResetRequested;
+
+        /// <summary>当前窗口位置是否可以沿用（用户手动拖动过，且不在倒计时结束时的居中状态）。</summary>
+        public bool AllowRelocation => allow_move && !_finished && !_closing;
+
         public WorkFrm()
         {
             InitializeComponent();
         }
+
         //定义一个构造函数，接受前一个窗体传来的参数
-        public WorkFrm(int wrk_minutes, int rst_seconds, bool input_flag, bool strong_reminder_flag)
+        public WorkFrm(int wrk_minutes, bool strong_reminder_flag)
         {
             InitializeComponent();
-            this.wrk_minutes = wrk_minutes;
-            this.rst_seconds = rst_seconds;
-            this.wrk_m = wrk_minutes;
-            this.input_flag = input_flag;
+            this.wrk_minutes = Math.Max(1, wrk_minutes);
             this.strong_reminder_flag = strong_reminder_flag;
 
             center_x = (System.Windows.Forms.Screen.PrimaryScreen.WorkingArea.Size.Width) / 2 - this.Width / 2;
@@ -62,8 +71,8 @@ namespace Reminder
             colorTimer.Interval = 200; // 200ms变换一次颜色
             colorTimer.Tick += ColorTimer_Tick;
 
-            int x = System.Windows.Forms.Screen.PrimaryScreen.WorkingArea.Size.Width - 148;
-            int y = System.Windows.Forms.Screen.PrimaryScreen.WorkingArea.Size.Height - 56;
+            int x = System.Windows.Forms.Screen.PrimaryScreen.WorkingArea.Size.Width - this.Width;
+            int y = System.Windows.Forms.Screen.PrimaryScreen.WorkingArea.Size.Height - this.Height - 1;
             Point p = new Point(x, y);
             this.Location = p;
 
@@ -71,38 +80,8 @@ namespace Reminder
 
         private void Form1_Load(object sender, EventArgs e)
         {
-
-            //任务栏高度
-            //Size OutTaskBarSize = new Size(SystemInformation.WorkingArea.Width, SystemInformation.WorkingArea.Height);
-            //Size ScreenSize = new Size(Screen.PrimaryScreen.Bounds.Width, Screen.PrimaryScreen.Bounds.Height);
-            //this.Height = ScreenSize.Height - OutTaskBarSize.Height;
-            //Size TaskBarSize;
-
-            //TaskBarSize = new Size(
-            //                (ScreenSize.Width - (ScreenSize.Width - OutTaskBarSize.Width)),
-            //                (ScreenSize.Height - OutTaskBarSize.Height)
-            //               );
-
-
             wrk_seconds = 0;
-
-            if (wrk_seconds >= 10)
-            {
-                lblSecond.Text = wrk_seconds.ToString();
-            }
-            else
-            {
-                lblSecond.Text = "0" + wrk_seconds.ToString();
-            }
-
-            if (wrk_minutes >= 10)
-            {
-                lblMin.Text = wrk_minutes.ToString();
-            }
-            else
-            {
-                lblMin.Text = "0" + wrk_minutes.ToString();
-            }
+            UpdateTimeLabels();
         }
 
         private void Timer1_Tick(object sender, EventArgs e)
@@ -111,56 +90,56 @@ namespace Reminder
         }
 
         /// <summary>
-        /// 递归的方式倒计时
+        /// 倒计时：每秒走一格，分钟用尽后结束本轮工作
         /// </summary>
         public void timing()
         {
-            Warn();
+            if (_finished || _closing)
+            {
+                return;
+            }
 
             if (wrk_seconds > 0)
             {
-                wrk_seconds = wrk_seconds - 1;
-                if (wrk_seconds >= 10)
-                {
-                    lblSecond.Text = wrk_seconds.ToString();
-                }
-                else
-                {
-                    lblSecond.Text = "0" + wrk_seconds.ToString();
-                }
-
+                wrk_seconds--;
             }
-            else //秒=0时，分钟-1
+            else
             {
-                timerWrk.Enabled = false;
                 wrk_minutes--;
-                if (wrk_minutes >= 10)
+                if (wrk_minutes < 0)
                 {
-                    lblMin.Text = wrk_minutes.ToString();
+                    // 工作时间结束，交给 TimerController 打开休息窗口
+                    FinishWork();
+                    return;
                 }
-                else
-                {
-                    lblMin.Text = "0" + wrk_minutes.ToString();
-                }
-
-                if (wrk_minutes > -1) //若分钟不为0，秒回到60，继续递归
-                {
-                    timerWrk.Enabled = true;
-                    wrk_seconds = 60;
-
-                    timing();
-                }
-                else
-                {
-                    this.Close();
-                    RestFrm restFrm = new RestFrm(rst_seconds, wrk_m, input_flag, strong_reminder_flag);
-                    restFrm.ShowDialog();
-                }
+                wrk_seconds = 59;
             }
+
+            UpdateTimeLabels();
+            Warn();
+        }
+
+        private void UpdateTimeLabels()
+        {
+            lblMin.Text = wrk_minutes.ToString("00");
+            lblSecond.Text = wrk_seconds.ToString("00");
+        }
+
+        /// <summary>本轮工作结束：停掉所有计时器并通知外部，绝不再自己创建下一个窗口。</summary>
+        private void FinishWork()
+        {
+            if (_finished)
+            {
+                return;
+            }
+            _finished = true;
+            _closing = true;
+            StopAllTimers();
+            Post(() => Finished?.Invoke(this, EventArgs.Empty));
         }
 
         /// <summary>
-        /// 工作的最后15秒提醒
+        /// 工作的最后 15 秒提醒
         /// </summary>
         private void Warn()
         {
@@ -239,14 +218,45 @@ namespace Reminder
             get { return true; }
         }
 
+        /// <summary>由 TimerController 调用：真正关闭窗口并停止所有计时器。</summary>
+        public void Dismiss()
+        {
+            _closing = true;
+            _finished = true;
+            StopAllTimers();
+            if (IsDisposed)
+            {
+                return;
+            }
+            Close();
+        }
 
+        private void StopAllTimers()
+        {
+            timerWrk.Stop();
+            blinkTimer?.Stop();
+            shakeTimer?.Stop();
+            colorTimer?.Stop();
+        }
+
+        private void Post(Action action)
+        {
+            // 放到消息队列里执行，避免在窗口自身的事件/计时器回调中销毁窗口
+            try
+            {
+                if (IsHandleCreated && !IsDisposed)
+                {
+                    BeginInvoke(action);
+                }
+            }
+            catch (ObjectDisposedException) { }
+            catch (InvalidOperationException) { }
+        }
 
         private void WorkFrm_FormClosing(object sender, FormClosingEventArgs e)
         {
-            // 停止所有Timer以防止访问已释放的对象
-            blinkTimer.Stop();
-            shakeTimer.Stop();
-            colorTimer.Stop();
+            _closing = true;
+            StopAllTimers();
         }
 
         private void LblSecond_Click(object sender, EventArgs e)
@@ -258,6 +268,32 @@ namespace Reminder
         {
 
         }
+
+        /// <summary>
+        /// 窗口内的“重置”按钮：必须双击才生效，避免误点
+        /// </summary>
+        private void BtnReset_MouseDown(object? sender, MouseEventArgs e)
+        {
+            if (e.Button != MouseButtons.Left || _finished || _closing)
+            {
+                return;
+            }
+
+            DateTime now = DateTime.UtcNow;
+            if (_lastResetClick != DateTime.MinValue &&
+                (now - _lastResetClick).TotalMilliseconds <= ResetDoubleClickMs)
+            {
+                // 双击：重置倒计时
+                _lastResetClick = DateTime.MinValue;
+                Post(() => ResetRequested?.Invoke(this, EventArgs.Empty));
+                return;
+            }
+
+            // 第一下：只提示，不重置
+            _lastResetClick = now;
+            toolTip1.Show("再点一次即可重置计时", btnReset, 0, -28, 1500);
+        }
+
         private void mouseDown(MouseEventArgs e)
         {
             if (e.Button == MouseButtons.Left)
@@ -297,8 +333,6 @@ namespace Reminder
         {
             mouseUp();
         }
-
-
 
         private void LblWarn_MouseDown(object sender, MouseEventArgs e)
         {
@@ -368,7 +402,7 @@ namespace Reminder
             }
             else if (this.Location.X == center_x - offset && this.Location.Y == center_y + offset)
             {
-                this.Location = new Point(center_x + offset, center_y - offset);
+                this.Location = new Point(center_x - offset, center_y - offset);
             }
         }
     }
